@@ -16,7 +16,6 @@ export default function Dashboard() {
   const [providers, setProviders] = useState<string[]>([]);
   const [chatConfig, setChatConfig] = useState(() => {
   const saved = localStorage.getItem("chatConfig");
-
   return saved
     ? JSON.parse(saved)
     : {

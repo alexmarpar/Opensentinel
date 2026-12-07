@@ -7,5 +7,8 @@
 		"build": "vite build",
 		"build:backend": "bun build backend/index.ts --compile --outfile src-tauri/binaries/backend-x86_64-pc-windows-msvc.exe",
 		"tauri": "tauri"
+	},
+	"dependencies": {
+		"zod": "^4.6.7"
 	}
 }

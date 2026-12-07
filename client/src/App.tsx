@@ -9,7 +9,6 @@ export default function App() {
         <BrowserRouter>
             <div className="flex h-screen flex-col">
                 <Topbar />
-
             <div className="flex-1 min-h-0">
                 <Routes>
                     <Route path="/" element={<Dashboard />} />
