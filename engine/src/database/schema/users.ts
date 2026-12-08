@@ -12,14 +12,15 @@ import { sql } from "drizzle-orm";
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
 
-  name: text("name"),
+  user: text("user").notNull().unique(),
 
-  email: text("email").notNull(),
+  //email: text("email").notNull(),
 
-  emailVerified: boolean("email_verified")
+  /*emailVerified: boolean("email_verified")
     .default(false)
     .notNull(),
 
+    */
   avatarUrl: text("avatar_url"),
 
   createdAt: timestamp("created_at", {
@@ -30,6 +31,6 @@ export const users = pgTable("users", {
     withTimezone: true,
   }).defaultNow().notNull(),
 }, (table) => [
-  uniqueIndex("users_email_unique")
-    .on(sql`lower(${table.email})`),
+  uniqueIndex("users_user_unique")
+    .on(sql`lower(${table.user})`),
 ]);

@@ -9,18 +9,10 @@ import { initStorage } from './services/storage/init';
 import { cors } from "@elysiajs/cors";
 import { authMiddleware } from './services/auth/middleware';
 import { connect } from './routes/ssh/connect'; 
-import { auth } from "./lib/auth";
-
-await initStorage();
-
-const isWindows = process.platform === 'win32';
-const agentSocket = isWindows 
-  ? '\\\\.\\pipe\\openssh-ssh-agent'  
-  : Bun.env.SSH_AUTH_SOCK;
+import { usersRoutes } from "./routes/auth/users";
 
 const app = new Elysia()
-  .mount(auth.handler)
-  .use(auth(agentSocket))
+  .use(usersRoutes)
   .use(networkStatus)
   .use(authMiddleware)
   .use(ssh)
